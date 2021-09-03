@@ -88,11 +88,23 @@ coeffs = [realrho; Z_realrho; b; beta_graph_reg]; %all coefficients should be th
 dlmwrite(real_rho_path, coeffs);
 ```
 ## How to run
-Inputs : 
-* Left vertex file of 1st cortical map
-* Right vertex file of 1st cortical map
-* Left vertex file of 2nd cortical map
-* Right vertex file of 2nd cortical map
-
-Outputs : 
-* rotations.mat : contains the 
+### 1. Spin one surface map
+```
+readleft = /path/to/surface/map/to/spin/first_surface_vertex_file_left.csv;
+readright = /path/to/surface/map/to/spin/first_surface_vertex_file_right.csv;
+permno = 1000; % how many spins (recommended is 1000)
+wsname = /path/to/output/spinned/surface/first_surface_rotations.mat;
+SpinPermuCIVET(readleft,readright,permno,wsname)
+```
+### 2. Compute spatial correspondence, p-value, residuals and vertex graph
+```
+readleft1 = readleft;
+readright1 = readright;
+readleft2 = /path/to/second/surface/map/second_surface_vertex_file_left.csv;
+readright2 = /path/to/second/surface/map/second_surface_vertex_file_right.csv;
+real_rho_path = /path/to/output/correlation/coefficient/first_second_coef.txt;
+resid_path_left = /path/to/output/residuals/first_second_residuals_left.txt;
+resid_path_right = /path/to/output/residuals/first_second_residuals_right.txt;
+pval=pvalvsNull_resid(readleft1,readright1,readleft2,readright2,permno,wsname,real_rho_path,resid_path_left,resid_path_right);
+dlmwrite(/path/to/output/pvalue/first_second_pval.txt), pval);
+```
