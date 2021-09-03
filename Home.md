@@ -16,8 +16,15 @@ There are three important scripts:
 3. run_spintest.m : specifies the file paths (inputs and outputs) and runs the two previous scripts
 
 ## Modifications to original script
-There are three modifications we made to the original scripts
-1. SpinPermuCIVET.m : add a linear regression on the z-scored surface maps. This then allows for the visualization of the relationship in graph form and the calculation of residuals of that relationship. The residuals can then be mapped back to the cortical surface and visualized to assess which areas exhibit the observed relationship (i.e. lower residuals), and which areas do not (i.e. higher residuals). Here is the updated script
+### SpinPermuCIVET.m
+
+Added a linear regression on the z-scored surface maps.
+
+* This then allows for the visualization of the relationship in graph form and the calculation of residuals of that relationship.
+
+* The residuals can then be mapped back to the cortical surface and visualized to assess which areas exhibit the observed relationship (i.e. lower residuals), and which areas do not (i.e. higher residuals).
+
+Here is the updated script
 ```
 function pval=pvalvsNull_resid(readleft1,readright1,readleft2,readright2,permno,wsname, real_rho_path, resid_path_left, resid_path_right)
 
@@ -80,4 +87,12 @@ pval=length(find(abs(nullrho)>abs(realrho)))/permno; % added abs() 07/31/2020pva
 coeffs = [realrho; Z_realrho; b; beta_graph_reg]; %all coefficients should be the same (correlation of original surfaces, correlation of z-scored surfaces, regression on z-scored surfaces for residuals, regression on z-scored surfaces for vertex plot)
 dlmwrite(real_rho_path, coeffs);
 ```
-1. 
+## How to run
+Inputs : 
+* Left vertex file of 1st cortical map
+* Right vertex file of 1st cortical map
+* Left vertex file of 2nd cortical map
+* Right vertex file of 2nd cortical map
+
+Outputs : 
+* rotations.mat : contains the 
