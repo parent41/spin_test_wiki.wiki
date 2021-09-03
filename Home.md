@@ -1,10 +1,83 @@
-Welcome to the spin_test_wiki wiki!
+## Description of the spin test
+The spin test is a permutation test to assess the spatial correspondence between two cortical brain maps.
 
+It was developed by Alexander-Bloch et al., 2018 (10.1016/j.neuroimage.2018.05.070), and is also discussed in Markello et al., 2020 (10.1101/2020.08.13.249797)
+
+It works by "spinning" one of the two surfaces an X number of times, and assessing the spatial correspondence at each permutation to create a null distribution. Then, the original correspondence is compared with the distribution of nulls and a p-value is derived, which represents the probability of finding the observed correspondence due to a random alignment of the two surfaces.
+
+## Getting started
+The script requires Matlab (version number)
+
+The first thing to do is to clone the original spin-test GitHub directory (https://github.com/spin-test/spin-test) on your local computer (required version of Matlab is not available on the CIC).
+
+There are three important scripts:
+1. SpinPermuCIVET.m : projects the vertex files onto a sphere object and spins one surface the specified number of times. Outputs the spinned surfaces
+2. pvalvsNull.m : generates the spatial correspondence statistics (e.g. correlation coefficient) for the original and spinned surfaces and compares the statistics. Outputs the original correspondence statistic and p-value
+3. run_spintest.m : specifies the file paths (inputs and outputs) and runs the two previous scripts
+
+## Modifications to original script
+There are three modifications we made to the original scripts
+1. SpinPermuCIVET.m : add a linear regression on the z-scored surface maps. This then allows for the visualization of the relationship in graph form and the calculation of residuals of that relationship. The residuals can then be mapped back to the cortical surface and visualized to assess which areas exhibit the observed relationship (i.e. lower residuals), and which areas do not (i.e. higher residuals). Here is the updated script
 ```
-njkfsd
-gfdg
-fdf
-d
-fs
+function pval=pvalvsNull_resid(readleft1,readright1,readleft2,readright2,permno,wsname, real_rho_path, resid_path_left, resid_path_right)
+
+%load the saved workspace from SpinPermu
+load(wsname);
+
+%read the data saved in csv and merge left and right surfaces into one
+datal1=importdata(readleft1);
+datar1=importdata(readright1);
+datal2=importdata(readleft2);
+datar2=importdata(readright2);
+
+% Label medial wall vertices with NaN:
+v_exclude_left = logical(load('../data/CIVET_2.0_mask_left_short_inv.txt')); % change path
+v_exclude_right = logical(load('../data/CIVET_2.0_mask_right_short_inv.txt'));
+datal1(v_exclude_left) = NaN;
+datal2(v_exclude_left) = NaN;
+datar1(v_exclude_right) = NaN;
+datar2(v_exclude_right) = NaN;
+
+data1=cat(1,datal1,datar1);
+data2=cat(1,datal2,datar2);
+
+% Z-score input data
+zscor_xnan = @(x) bsxfun(@rdivide, bsxfun(@minus, x, mean(x,'omitnan')), std(x, 'omitnan')); % Function to Z-score surfaces with the NaNs from medial wall removal
+Z_data1 = zscor_xnan(data1); %Z-scored values of first map
+Z_data2 = zscor_xnan(data2); %Z-scored values of second map
+
+%calculate the real Pearson's correlation between two interested maps
+realrho=corr(data1,data2, 'rows','complete'); % 'rows','complete' to exclude NaN's
+Z_realrho = corr(Z_data1,Z_data2, 'rows','complete'); %Sanity check to see if correlation with original vs z-scored data is the same (it should be)
+
+% Get residuals from regression
+[b,bint,resid] = regress(Z_data1,Z_data2); % Get residuals from regression of z-scored surfaces
+resid_left = resid(1:40962,:); % Divide into left and right
+resid_right = resid(40963:81924,:);
+resid_left(v_exclude_left) = 0; %residual values on medial wall = 0
+resid_right(v_exclude_right) = 0;
+dlmwrite(resid_path_left, resid_left); %write residuals as vertex files (.txt)
+dlmwrite(resid_path_right, resid_right);
+
+% Scatter plot of vertices and regression line
+model = fitlm(Z_data1,Z_data2); % Regression function on z-scored surfaces
+beta_graph_reg = table2array(model.Coefficients(2,1)); %graph regression + scatter plot
+figure('visible','off') %so the graph doesn't pop up when running the code
+plot(model); %generate graph
+graph_path = strcat(extractBefore(resid_path_left, '_resid'), '_graph.png'); %where to save graph
+saveas(gcf, graph_path) %save graph as .png
+
+% test the observed rho against null described by SpinPermu
+nullrho=[];
+for i=1:permno
+tempdata=cat(2,bigrotl(i,:),bigrotr(i,:))';
+nullrho=cat(1,nullrho,corr(tempdata,data2, 'rows','complete')); % 'rows','complete' to exclude NaN's
+end
+%assuming sign is preserved, calculate the probability that the observed
+%correlation coeffcient is above the null distribution
+pval=length(find(abs(nullrho)>abs(realrho)))/permno; % added abs() 07/31/2020pval
+
+coeffs = [realrho; Z_realrho; b; beta_graph_reg]; %all coefficients should be the same (correlation of original surfaces, correlation of z-scored surfaces, regression on z-scored surfaces for residuals, regression on z-scored surfaces for vertex plot)
+dlmwrite(real_rho_path, coeffs);
 ```
-hello world
+1. 
