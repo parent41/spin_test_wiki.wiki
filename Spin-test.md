@@ -5,6 +5,8 @@ It was developed by Alexander-Bloch et al., 2018 (10.1016/j.neuroimage.2018.05.0
 
 It works by "spinning" one of the two surfaces an X number of times, and assessing the spatial correspondence at each permutation to create a null distribution. Then, the original correspondence is compared with the distribution of nulls and a p-value is derived, which represents the probability of finding the observed correspondence due to a random alignment of the two surfaces.
 
+Of note: in the following wiki, we use the Pearson's correlation coefficient as the correspondence statistic. However, there are other possibilities to use, depending on your data. For example, the Spearman's coefficient can be used, or the normalized mutual information coefficient in the case of categorical data (e.g. comparing cortical parcellations, like in Alexander-Bloch et al., 2018)
+
 ## Getting started
 The script requires Matlab (version number)
 
@@ -115,8 +117,7 @@ This script should run in under 1 minute
 ## Outputs and interpretations
 coefficients.txt
 * The correlation coefficients of the original cortical maps.
-* There are four values: 1) correlation of original surfaces 2) correlation of z-scored surfaces 3) regression on z-scored surfaces for residuals 4) regression on z-scored surfaces for vertex plot.
-* These values should all be the same (sanity check)
+* There are four values: 1) correlation of original surfaces 2) correlation of z-scored surfaces 3) regression on z-scored surfaces for residuals 4) regression on z-scored surfaces for vertex plot. These values should all be the same (sanity check)
 * If value is positive, indicates that where the values are **higher** on the first surface, values also tend to be **higher** on the second surface (and vice-versa)
 * If value is negative, indicates that where the values are **higher** on the first surface, values tend to be **lower** on the second surface (and vice-versa)
 
