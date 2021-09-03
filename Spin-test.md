@@ -96,6 +96,8 @@ permno = 1000; % how many spins (recommended is 1000)
 wsname = /path/to/output/spinned/surface/first_surface_rotations.mat;
 SpinPermuCIVET(readleft,readright,permno,wsname)
 ```
+This script will likely run for 20-40 minutes, depending on your computer and the number of permutations specified
+
 ### 2. Compute spatial correspondence, p-value, residuals and vertex graph
 ```
 readleft1 = readleft;
@@ -108,18 +110,31 @@ resid_path_right = /path/to/output/residuals/first_second_residuals_right.txt;
 pval=pvalvsNull_resid(readleft1,readright1,readleft2,readright2,permno,wsname,real_rho_path,resid_path_left,resid_path_right);
 dlmwrite(/path/to/output/pvalue/first_second_pval.txt), pval);
 ```
+This script should run in under 1 minute
+
 ## Outputs and interpretations
 coefficients.txt
-* The correlation coefficients of the original cortical maps. There are four values: 1) correlation of original surfaces 2) correlation of z-scored surfaces 3) regression on z-scored surfaces for residuals 4) regression on z-scored surfaces for vertex plot. These values should all be the same (more of a sanity check)
+* The correlation coefficients of the original cortical maps.
+* There are four values: 1) correlation of original surfaces 2) correlation of z-scored surfaces 3) regression on z-scored surfaces for residuals 4) regression on z-scored surfaces for vertex plot.
+* These values should all be the same (sanity check)
+* If value is positive, indicates that where the values are **higher** on the first surface, values also tend to be **higher** on the second surface (and vice-versa)
+* If value is negative, indicates that where the values are **higher** on the first surface, values tend to be **lower** on the second surface (and vice-versa)
 
 pvalue.txt
-* P-value of the correlation coefficient. This value can be 0, which means that none of the correlations of the spinned surfaces were above the correlation of the original surfaces.
+* P-value of the correlation coefficient.
+* Definition : number of times the correlation coefficient of the spinned surfaces was higher than the original correlation coefficient (in absolute values), divided by the number of permutations
+* This value can be 0, which means that none of the correlations of the spinned surfaces were above the correlation of the original surfaces. In this case, any multiple comparisons correction that divides the p-value by something (e.g. FDR, Bonferonni), will not modify the p-value
 
 graph.png
-* Vertex graph and regression line between the two original surfaces. Every point is one vertex, y-axis is the value on the first surface and x-axis is the value on the second surface (double check). This graph can then be used to better interpret the source of the higher residuals. It can also be useful to assess the fit of correlation (e.g. if the relationship is more linear, quadratic, cubic...)
+* Vertex graph and regression line between the two original surfaces.
+* Every point is one vertex, y-axis is the value on the first surface and x-axis is the value on the second surface (double check).
+* This graph can then be used to better interpret the source of the higher residuals.
+* It can also be useful to assess the fit of correlation (e.g. if the relationship is more linear, quadratic, cubic...)
 * Insert bunch of images of vertex graphs
 
 residuals_left.txt and residuals_right.txt
-* Vertex files of residuals from the regression between the two z-scored surfaces, which can then be visualized with the create_civet_image.sh script (in minc_extras module on CIC). Values are expressed in standard deviations. Positive values indicate vertices above the regression line, and negative values indicate vertices below the regression line.
+* Vertex files of residuals from the regression between the two z-scored surfaces, which can then be visualized with the create_civet_image.sh script (in minc_extras module on CIC).
+* Values are expressed in standard deviations.
+* Positive values indicate vertices above the regression line, and negative values indicate vertices below the regression line.
 * Insert bunch of images
 
