@@ -1,5 +1,5 @@
 ## Introduction
-The spin test is a permutation test designed to assess the spatial correspondence between two DELETE:[cortical] brain maps ADD:"of neuroanatomical structure-specific surface measures, whilst accounting for the possibility of two surfaces being randomly aligned."
+The spin test is a permutation test designed to assess the spatial correspondence between two brain maps of neuroanatomical structure-specific surface measures, whilst accounting for the possibility of two surfaces being randomly aligned
 
 << 'ADD'
 It was developed by [Alexander-Bloch et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29860082/) (10.1016/j.neuroimage.2018.05.070), and is also compared to other techniques for assessing the spatial relationship between brain maps in [Markello et al., 2020](https://www.biorxiv.org/content/10.1101/2020.08.13.249797v1) (10.1101/2020.08.13.249797).
