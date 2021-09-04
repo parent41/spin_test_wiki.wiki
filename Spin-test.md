@@ -52,7 +52,8 @@ Added a linear regression on the z-scored surface maps.
 
 Here is the updated script
 ```
-function pval=pvalvsNull_resid(readleft1,readright1,readleft2,readright2,permno,wsname, real_rho_path, resid_path_left, resid_path_right)
+# COMMENT: I REPLACED {real_rho_path, resid_path_left and resid_path_right} with output_dir
+function pval=pvalvsNull_resid(readleft1,readright1,readleft2,readright2,permno,wsname, output_dir)
 
 %load the saved workspace from SpinPermu
 load(wsname);
@@ -89,15 +90,15 @@ resid_left = resid(1:40962,:); % Divide into left and right
 resid_right = resid(40963:81924,:);
 resid_left(v_exclude_left) = 0; %residual values on medial wall = 0
 resid_right(v_exclude_right) = 0;
-dlmwrite(resid_path_left, resid_left); %write residuals as vertex files (.txt)
-dlmwrite(resid_path_right, resid_right);
+dlmwrite(strcat(output_dir,'left_residuals.txt'), resid_left); %write residuals as vertex files (.txt)
+dlmwrite(strcat(output_dir,'right_residuals.txt'), resid_right);
 
 % Scatter plot of vertices and regression line
 model = fitlm(Z_data1,Z_data2); % Regression function on z-scored surfaces
 beta_graph_reg = table2array(model.Coefficients(2,1)); %graph regression + scatter plot
 figure('visible','off') %so the graph doesn't pop up when running the code
 plot(model); %generate graph
-graph_path = strcat(extractBefore(resid_path_left, '_resid'), '_graph.png'); %where to save graph
+graph_path = strcat(output_dir, '/vertex_residual_plot.png'); %where to save graph
 saveas(gcf, graph_path) %save graph as .png
 
 % test the observed rho against null described by SpinPermu
@@ -109,9 +110,20 @@ end
 %assuming sign is preserved, calculate the probability that the observed
 %correlation coeffcient is above the null distribution
 pval=length(find(abs(nullrho)>abs(realrho)))/permno; % added abs() 07/31/2020pval
+writematrix(nullrho,sprintf('%s/PearsonRs.csv',output_dir)) % save list of randomly generated correlations
+
+% create & save histogram of randomly generated correlations (can be valuable downstream):
+h=figure
+hist(nullrho,permno)
+xlabel(sprintf("Pearson R"))
+title(sprintf('Pearson R= %d;  p= %d',realrho,pval))
+graph_path = strcat(output_dir,'/PearsonR_histogram.png')
+saveas(h, graph_path)
+
 
 coeffs = [realrho; Z_realrho; b; beta_graph_reg]; %all coefficients should be the same (correlation of original surfaces, correlation of z-scored surfaces, regression on z-scored surfaces for residuals, regression on z-scored surfaces for vertex plot)
-dlmwrite(real_rho_path, coeffs);
+dlmwrite(strcat(output_dir,'coefficients.txt'), coeffs);
+
 ```
 ## How to run
 ### 1. Spin one surface map
