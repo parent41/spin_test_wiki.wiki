@@ -46,7 +46,9 @@ Added a linear regression on the z-scored surface maps.
 
 * The residuals can then be mapped back to the cortical surface and visualized to assess which areas exhibit the observed relationship (i.e. lower residuals), and which areas do not (i.e. higher residuals).
 
-NOTE: comment out or modify lines 10-16 (designed to exclude the medial wall if you are using cortical data), depending on whether or not you have vertices to exclude and what those vertices are. If you are working with cortical data, it is highly recommended to exclude the medial wall. To do so, you can download the medial wall mask from the CIC (/data/chamal/projects/paroli/ressources/CIVET_2.0_mask_left_short_inv.txt and same for right), and ideally, put the files in the "data" folder of your spin test directory
+NOTE: If you are using non-cortical data, you can comment out or modify lines 10-16 (designed to exclude the medial wall if you are using cortical data), depending on whether or not you have vertices to exclude and what those vertices are.
+
+If you are working with cortical data, it is highly recommended to exclude the medial wall. To do so, you can download the medial wall mask from the CIC (/data/chamal/projects/paroli/ressources/CIVET_2.0_mask_left_short_inv.txt and same for right), and ideally, put the files in the "data" folder of your spin test directory
 
 ```
 %load the saved workspace from SpinPermu
