@@ -1,21 +1,44 @@
-## Description of the spin test
-The spin test is a permutation test to assess the spatial correspondence between two cortical brain maps.
+## Introduction
+The spin test is a permutation test designed to assess the spatial correspondence between two DELETE:[cortical] brain maps ADD:"of neuroanatomical structure-specific surface measures, whilst accounting for the possibility of two surfaces being randomly aligned."
 
-It was developed by Alexander-Bloch et al., 2018 (10.1016/j.neuroimage.2018.05.070), and is also discussed in Markello et al., 2020 (10.1101/2020.08.13.249797)
+<< 'ADD'
+It was developed by [Alexander-Bloch et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29860082/) (10.1016/j.neuroimage.2018.05.070), and is also compared to other techniques for assessing the spatial relationship between brain maps in [Markello et al., 2020](https://www.biorxiv.org/content/10.1101/2020.08.13.249797v1) (10.1101/2020.08.13.249797).
 
+The test works by generating a null distribution of a correspondence statistic between randomly permuted versions of the first brain map and the original version of the second brain map. The output p-value corresponds to the proportion of randomly generated correspondence estimates that are above the observed correspondence between the two brain maps.
+'ADD' >>
+
+<< 'REPETITIVE? OR MAKES IT EVEN CLEARER?'
+Thus, one first computes the observed correspondence statistic (below, we were looking at the Pearson correlation coefficient, _rho_) between the two brain maps of interest. Then, the first brain map is projected onto a sphere, spatially permuted by a random angle, and projected back onto the structure of interest. The correspondence statistic is then computed between the spatially permutated brain map and the second, untouched brain map. This process is repeated n times, in order to create a distribution of estimates of the correspondence statistic. 
+'REPETITIVE? OR MAKES IT EVEN CLEARER?' >> 
+
+<< 'ADD'
+## Selecting a correspondence statistic
+First, one needs to decide on a correspondence statistic to examine between the two brain maps. This choice partially depends upon the data under examination. For instance, the normalized mutual information (NMI) coefficient can be selected in the case of two brains maps of categorical data (e.g. comparing cortical parcellations, like in Alexander-Bloch et al., 2018). For the following wiki page, we will be working under the assumption that we are comparing two brain maps of continuous data points and have therefore selected the Pearson's correlation coefficient as the correspondence statistic.
+'ADD' >>
+
+<< 'DELETE'
 It works by "spinning" one of the two surfaces an X number of times, and assessing the spatial correspondence at each permutation to create a null distribution. Then, the original correspondence is compared with the distribution of nulls and a p-value is derived, which represents the probability of finding the observed correspondence due to a random alignment of the two surfaces.
 
 Of note: in the following wiki, we use the Pearson's correlation coefficient as the correspondence statistic. However, there are other possibilities to use, depending on your data. For example, the Spearman's coefficient can be used, or the normalized mutual information coefficient in the case of categorical data (e.g. comparing cortical parcellations, like in Alexander-Bloch et al., 2018)
+'DELETE' >>
 
 ## Getting started
-The script requires Matlab (version number)
+Modifications to the [original spin test scripts](https://github.com/spin-test/spin-test) were performed in Matlab R2020b (9.9.0). Matlab is [available for free through McGill](https://www.mathworks.com/academia/tah-portal/mcgill-university-30521249.html) and requires 10 GB of free space. It is not available on the CIC, so you will need to work from your local computer.
 
-The first thing to do is to clone the original spin-test GitHub directory (https://github.com/spin-test/spin-test) on your local computer (required version of Matlab is not available on the CIC).
+The first thing to do is to clone the [original spin-test GitHub repository](https://github.com/spin-test/spin-test):
+
+```
+git clone https://github.com/spin-test/spin-test.git
+```
 
 There are three important scripts:
 1. SpinPermuCIVET.m : projects the vertex files onto a sphere object and spins one surface the specified number of times. Outputs the spinned surfaces
 2. pvalvsNull.m : generates the spatial correspondence statistics (e.g. correlation coefficient) for the original and spinned surfaces and compares the statistics. Outputs the original correspondence statistic and p-value
 3. run_spintest.m : specifies the file paths (inputs and outputs) and runs the two previous scripts
+
+## Preparing the surfaces of interest
+
+TO BE ADDED ONCE WE KNOW WHETHER THEY NEED TO BE SPHERICAL OR NOT
 
 ## Modifications to original script
 ### SpinPermuCIVET.m
