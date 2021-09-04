@@ -31,7 +31,7 @@ The first thing to do is to clone the [original spin-test GitHub repository](htt
 git clone https://github.com/spin-test/spin-test.git
 ```
 
-There are three important scripts:
+There are three scripts in the `spin-test-master` directory that you will be replacing with the modified versions on the following Wiki:
 1. SpinPermuCIVET.m : projects the vertex files onto a sphere object and spins one surface the specified number of times. Outputs the spinned surfaces
 2. pvalvsNull.m : generates the spatial correspondence statistics (e.g. correlation coefficient) for the original and spinned surfaces and compares the statistics. Outputs the original correspondence statistic and p-value
 3. run_spintest.m : specifies the file paths (inputs and outputs) and runs the two previous scripts
@@ -40,7 +40,7 @@ There are three important scripts:
 
 TO BE ADDED ONCE WE KNOW WHETHER THEY NEED TO BE SPHERICAL OR NOT
 
-## Modifications to original script
+## Modifications to original scripts
 ### SpinPermuCIVET.m
 
 Added a linear regression on the z-scored surface maps.
