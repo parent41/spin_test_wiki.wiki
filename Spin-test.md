@@ -42,7 +42,7 @@ You will be replacing the `pvalvsNull.m` and `run_spintest.m` scripts with the m
 
 TO BE ADDED ONCE WE KNOW WHETHER THEY NEED TO BE SPHERICAL OR NOT. Replace `sphere.obj` in the `SurfStat` dir.
 
-## Replacing pvalvsNull.m with the code below:
+## Replacing pvalvsNull.m with the script below:
 
 Added a linear regression on the z-scored surface maps.
 
@@ -50,11 +50,9 @@ Added a linear regression on the z-scored surface maps.
 
 * The residuals can then be mapped back to the cortical surface and visualized to assess which areas exhibit the observed relationship (i.e. lower residuals), and which areas do not (i.e. higher residuals).
 
-Here is the updated script
-```
-# COMMENT: I REPLACED {real_rho_path, resid_path_left and resid_path_right} with output_dir
-function pval=pvalvsNull_resid(readleft1,readright1,readleft2,readright2,permno,wsname, output_dir)
+NOTE: comment out or modify lines 10-16 (designed to exclude the medial wall if you are using cortical data), depending on whether or not you have vertices to exclude and what those vertices are.
 
+```
 %load the saved workspace from SpinPermu
 load(wsname);
 
