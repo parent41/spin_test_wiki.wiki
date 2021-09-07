@@ -80,7 +80,7 @@ writer.Write()
 First, create a `vtk_meshconvert.py` file by copy-pasted the code found [here](https://github.com/CoBrALab/documentation/wiki/vtk_meshconvert.py-for-Python-3--and-above). Then, log in to a CIC computer and run the following from your command-line:
 ```
 module load anaconda/5.1.0-python3
-python vtk_meshconvert.py -I sphere.vtk -a -o sphere.obj
+python vtk_meshconvert.py -i sphere.vtk -a -o sphere.obj
 ``` 
 
 ### Step 4: move your new .obj file to the right directory
