@@ -36,7 +36,49 @@ You will be replacing the `pvalvsNull.m` and `run_spintest.m` scripts with the m
 
 ## Preparing the surfaces of interest
 
-TO BE ADDED ONCE WE KNOW WHETHER THEY NEED TO BE SPHERICAL OR NOT. Replace `sphere.obj` in the `SurfStat` dir.
+**Input:** `surface_of_interest.obj` (ipsilateral surface of interest)
+**Output:** `sphere.obj` (spherical object with same number of vertices as `surface_of_interest.obj`)
+Note: script below is a collage [from](https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere) [StackOverflow](https://stackoverflow.com/questions/47485235/i-want-to-make-evenly-distributed-sphere-in-vtk-python).
+### Step 1: find number of vertices in your command-line:
+```
+head -1 surface_of_interest.obj # the number of vertices will be the last integer
+```
+### Step 2: run the script below (make sure to replace N on line 5 with the number of vertices you found in step 1)
+```
+# PYTHON 3.8.8
+! pip install vtk # optional
+import numpy as np
+import vtk
+
+num_pts = N
+indices = np.arange(0, num_pts, dtype=float) + 0.5
+phi = np.arccos(1 - 2*indices/num_pts)
+theta = np.pi * (1 + 5**0.5) * indices
+x, y, z = np.cos(theta) * np.sin(phi), np.sin(theta) * np.sin(phi), np.cos(phi);
+points = vtk.vtkPoints()
+for i in range(len(x)):
+    array_point = np.array([x[i], y[i], z[i]] )
+    points.InsertNextPoint(x[i],y[i],z[i])
+poly = vtk.vtkPolyData()
+poly.SetPoints(points)
+# To create surface of a sphere we need to use Delaunay triangulation
+d3D = vtk.vtkDelaunay3D()
+d3D.SetInputData( poly ) # This generates a 3D mesh
+# We need to extract the surface from the 3D mesh
+dss = vtk.vtkDataSetSurfaceFilter()
+dss.SetInputConnection( d3D.GetOutputPort() )
+dss.Update()
+# Now we have our final polydata
+spherePoly = dss.GetOutput()
+writer = vtk.vtkPolyDataWriter()
+writer.SetInputData(spherePoly)
+writer.SetFileName("sphere.vtk")
+writer.Write()
+```
+### Step 3: convert the .vtk sphere to a .obj sphere
+
+
+### Step 4: move your new .obj file to the right directory
 
 ## Replacing pvalvsNull.m with the script below:
 
