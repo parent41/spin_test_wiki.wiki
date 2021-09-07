@@ -32,11 +32,11 @@ Here are the 3 most important scripts in the `spin-test-master` directory:
 
 You will be replacing the `pvalvsNull.m` and `run_spintest.m` scripts with the modified version to be found on the following wiki:
 
-## Preparing the surfaces of interest (NB: skip this step if you are looking at the cortex)
+## Preparing the surfaces of interest (Note: skip this step if you are looking at the cortex)
 
 **Input:** `surface_of_interest.obj` (ipsilateral surface of interest) \
 **Output:** `sphere.obj` (spherical object with same number of vertices as `surface_of_interest.obj`) \
-**NB**: script below is a collage [from](https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere) [StackOverflow](https://stackoverflow.com/questions/47485235/i-want-to-make-evenly-distributed-sphere-in-vtk-python).
+**Note**: script below is a collage [from](https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere) [StackOverflow](https://stackoverflow.com/questions/47485235/i-want-to-make-evenly-distributed-sphere-in-vtk-python).
 #### Step 1: find number of vertices of your surface by using your command-line:
 ```
 head -1 surface_of_interest.obj # the number of vertices will be the last integer
