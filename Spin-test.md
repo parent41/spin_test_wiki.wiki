@@ -32,17 +32,17 @@ Here are the 3 most important scripts in the `spin-test-master` directory:
 
 You will be replacing the `pvalvsNull.m` and `run_spintest.m` scripts with the modified version to be found on the following wiki:
 
-## Preparing the surfaces of interest (skip this step if you are looking at the cortex)
+## Preparing the surfaces of interest (NB: skip this step if you are looking at the cortex)
 
 **Input:** `surface_of_interest.obj` (ipsilateral surface of interest) \
 **Output:** `sphere.obj` (spherical object with same number of vertices as `surface_of_interest.obj`) \
-Note: script below is a collage [from](https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere) [StackOverflow](https://stackoverflow.com/questions/47485235/i-want-to-make-evenly-distributed-sphere-in-vtk-python).
-### Step 1: find number of vertices in your command-line:
+**NB**: script below is a collage [from](https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere) [StackOverflow](https://stackoverflow.com/questions/47485235/i-want-to-make-evenly-distributed-sphere-in-vtk-python).
+#### Step 1: find number of vertices of your surface by using your command-line:
 ```
 head -1 surface_of_interest.obj # the number of vertices will be the last integer
 ```
-### Step 2: run the script below
-Make sure to replace N on line 5 with the number of vertices you found in step 1 \
+#### Step 2: run the script below
+Make sure to replace N on line 5 with the number of vertices you found in step 1
 ```
 # PYTHON 3.8.8
 ! pip install vtk # optional
@@ -74,14 +74,14 @@ writer.SetInputData(spherePoly)
 writer.SetFileName("sphere.vtk")
 writer.Write()
 ```
-### Step 3: convert the .vtk sphere to a .obj sphere
+#### Step 3: convert the .vtk sphere to a .obj sphere
 First, create a `vtk_meshconvert.py` file by copy-pasted the code found [here](https://github.com/CoBrALab/documentation/wiki/vtk_meshconvert.py-for-Python-3--and-above). Then, log in to a CIC computer and run the following from your command-line:
 ```
 module load anaconda/5.1.0-python3
 python vtk_meshconvert.py -i sphere.vtk -a -o sphere.obj
 ``` 
 
-### Step 4: move your new .obj file to the right directory
+#### Step 4: move your new .obj file to the right directory
 Replace the `sphere.obj` file in your `spin-test-master/SurfStat` directory with the one that you just created.
 
 ## Replacing pvalvsNull.m with the script below:
