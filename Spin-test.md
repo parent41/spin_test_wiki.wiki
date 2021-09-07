@@ -1,13 +1,11 @@
 ## Introduction
 The spin test is a permutation test designed to assess the spatial correspondence between two brain maps of neuroanatomical structure-specific surface measures, whilst accounting for the possibility of two surfaces being randomly aligned
 
-It was developed by [Alexander-Bloch et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29860082/), and is also compared to other techniques for assessing the spatial relationship between brain maps in [Markello et al., 2020](https://www.biorxiv.org/content/10.1101/2020.08.13.249797v1).
+It was developed by [Alexander-Bloch et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29860082/), and is also compared to other techniques for assessing spatial relationships between brain maps in [Markello et al., 2020](https://www.biorxiv.org/content/10.1101/2020.08.13.249797v1).
 
 The test works by generating a null distribution of a correspondence statistic between randomly permuted versions ("spins") of the first brain map and the original version of the second brain map. The output p-value corresponds to the proportion of randomly generated correspondence estimates that are above the observed correspondence between the two brain maps.
 
-<< 'REPETITIVE? OR MAKES IT EVEN CLEARER?'
-Thus, one first computes the observed correspondence statistic (below, we were looking at the Pearson correlation coefficient, _rho_) between the two brain maps of interest. Then, the first brain map is projected onto a sphere, spatially permuted by a random angle, and projected back onto the structure of interest. The correspondence statistic is then computed between the spatially permutated brain map and the second, untouched brain map. This process is repeated n times, in order to create a distribution of estimates of the correspondence statistic. 
-'REPETITIVE? OR MAKES IT EVEN CLEARER?' >> 
+Thus, one first computes the observed correspondence statistic (below, we were looking at the Pearson correlation coefficient) between the two brain maps of interest. Then, the first brain map is projected onto a sphere, spatially permuted by a random angle, and projected back onto the structure of interest. The correspondence statistic is then computed between the spatially permutated brain map and the second, untouched brain map. This process is repeated n times, in order to create a distribution of estimates of the correspondence statistic. 
 
 ## Selecting a correspondence statistic
 First, one needs to decide on a correspondence statistic to examine between the two brain maps. This choice partially depends upon the data under examination.
