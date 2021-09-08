@@ -75,10 +75,13 @@ writer.SetFileName("sphere.vtk")
 writer.Write()
 ```
 #### Step 3: convert the .vtk sphere to a .obj sphere
-First, create a `vtk_meshconvert.py` file by copy-pasted the code found [here](https://github.com/CoBrALab/documentation/wiki/vtk_meshconvert.py-for-Python-3--and-above). Then, log in to a CIC computer and run the following from your command-line:
+
 ```
+module load minc-toolkit/1.9.11
 module load anaconda/5.1.0-python3
-python vtk_meshconvert.py -i sphere.vtk -a -o sphere.obj
+module load pyminc/0.51
+module load minc-stuffs/0.1.9^minc-toolkit-1.9.10
+vtk_meshconvert.py -i sphere.vtk -a -o sphere.obj
 ``` 
 
 #### Step 4: move your new .obj file to the right directory
