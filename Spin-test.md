@@ -215,15 +215,13 @@ This script should run in under 1 minute
 
 `graph.png`
 * Vertex graph and regression line between the two original surfaces;
-* Every point is one vertex, the y-axis is the value on the first surface and the x-axis is the value on the second surface (double check);
+* Every point is one vertex, the y-axis is the value on the first surface and the x-axis is the value on the second surface;
 * This graph can be used to better interpret the source of the higher residuals;
 * It can also be useful to assess the fit of correlation (e.g. if the relationship is more linear, quadratic, cubic...);
-* Insert bunch of images of vertex graphs.
 
 `residuals_left.txt` and `residuals_right.txt`
 * Vertex files of residuals from the regression between the two z-scored surfaces, which can then be visualized with the `create_civet_image.sh` script (in minc_extras module on CIC);
 * Values are expressed in standard deviations;
 * Positive values indicate vertices above the regression line, and negative values indicate vertices below the regression line;
 * The closer a vertex-wise residual value is to zero, the more that vertex is driving the correlation of interest; it may therefore be interested to visualize the residuals with an inverted colour map.
-* Insert bunch of images
 
