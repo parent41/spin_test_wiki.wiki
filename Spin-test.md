@@ -162,9 +162,9 @@ h=figure
 hist(nullrho,permno)
 xlabel(sprintf("Pearson R"))
 title(sprintf('Pearson R= %d;  p= %d',realrho,pval))
-graph_path = strcat(output_dir,'/PearsonR_histogram.png')
+graph_path = strcat(output_dir,'/correspondence_stat_histogram.png')
 saveas(h, graph_path)
-
+dlmwrite(strcat(output_dir,'correspondence_stat_null.txt'), nullrho);
 
 coeffs = [realrho; Z_realrho; b; beta_graph_reg]; %all coefficients should be the same (correlation of original surfaces, correlation of z-scored surfaces, regression on z-scored surfaces for residuals, regression on z-scored surfaces for vertex plot)
 dlmwrite(strcat(output_dir,'coefficients.txt'), coeffs);
@@ -198,27 +198,32 @@ dlmwrite(/path/to/output/pvalue/first_second_pval.txt), pval);
 This script should run in under 1 minute
 
 ## Outputs and interpretations
-coefficients.txt
-* The correlation coefficients of the original cortical maps.
-* There are four values: 1) correlation of original surfaces 2) correlation of z-scored surfaces 3) regression on z-scored surfaces for residuals 4) regression on z-scored surfaces for vertex plot. These values should all be the same (sanity check)
-* If value is positive, indicates that where the values are **higher** on the first surface, values also tend to be **higher** on the second surface (and vice-versa)
-* If value is negative, indicates that where the values are **higher** on the first surface, values tend to be **lower** on the second surface (and vice-versa)
+`coefficients.txt`
+* The correlation coefficients of the original cortical maps;
+* There are four values: 1) correlation of original surfaces 2) correlation of z-scored surfaces 3) regression on z-scored surfaces for residuals 4) regression on z-scored surfaces for vertex plot. These values should all be the same (sanity check);
+* If value is positive, indicates that where the values are **higher** on the first surface, values also tend to be **higher** on the second surface (and vice-versa);
+* If value is negative, indicates that where the values are **higher** on the first surface, values tend to be **lower** on the second surface (and vice-versa).
 
-pvalue.txt
-* P-value of the correlation coefficient.
-* Definition : number of times the correlation coefficient of the spinned surfaces was higher than the original correlation coefficient (in absolute values), divided by the number of permutations
-* This value can be 0, which means that none of the correlations of the spinned surfaces were above the correlation of the original surfaces. In this case, any multiple comparisons correction that divides the p-value by something (e.g. FDR, Bonferonni), will not modify the p-value
+`correspondence_stat_null.txt`
+* List of randomly generated estimates for the correspondence statistic;
+* You can take a look at the the distribution of that statistic through on the graph saved as `correspondence_stat_histogram.png`.
 
-graph.png
-* Vertex graph and regression line between the two original surfaces.
-* Every point is one vertex, y-axis is the value on the first surface and x-axis is the value on the second surface (double check).
-* This graph can then be used to better interpret the source of the higher residuals.
-* It can also be useful to assess the fit of correlation (e.g. if the relationship is more linear, quadratic, cubic...)
-* Insert bunch of images of vertex graphs
+`pvalue.txt`
+* P-value of the correlation coefficient;
+* Definition : number of times the correlation coefficient of the spinned surfaces was higher than the original correlation coefficient (in absolute values), divided by the number of permutations;
+* This value can be 0, which means that none of the correlations of the spinned surfaces were above the correlation of the original surfaces. In this case, any multiple comparisons correction that divides the p-value by something (e.g. FDR, Bonferonni), will not modify the p-value.
 
-residuals_left.txt and residuals_right.txt
-* Vertex files of residuals from the regression between the two z-scored surfaces, which can then be visualized with the create_civet_image.sh script (in minc_extras module on CIC).
-* Values are expressed in standard deviations.
-* Positive values indicate vertices above the regression line, and negative values indicate vertices below the regression line.
+`graph.png`
+* Vertex graph and regression line between the two original surfaces;
+* Every point is one vertex, the y-axis is the value on the first surface and the x-axis is the value on the second surface (double check);
+* This graph can be used to better interpret the source of the higher residuals;
+* It can also be useful to assess the fit of correlation (e.g. if the relationship is more linear, quadratic, cubic...);
+* Insert bunch of images of vertex graphs.
+
+`residuals_left.txt` and `residuals_right.txt`
+* Vertex files of residuals from the regression between the two z-scored surfaces, which can then be visualized with the `create_civet_image.sh` script (in minc_extras module on CIC);
+* Values are expressed in standard deviations;
+* Positive values indicate vertices above the regression line, and negative values indicate vertices below the regression line;
+* The closer a vertex-wise residual value is to zero, the more that vertex is driving the correlation of interest; it may therefore be interested to visualize the residuals with an inverted colour map.
 * Insert bunch of images
 
