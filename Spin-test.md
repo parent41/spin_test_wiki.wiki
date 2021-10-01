@@ -8,7 +8,7 @@ The test works by generating a null distribution of a correspondence statistic b
 Thus, one first computes the observed correspondence statistic (below, we were looking at the Pearson correlation coefficient) between the two brain maps of interest. Then, the first brain map is projected onto a sphere, spatially permuted by a random angle, and projected back onto the structure of interest. The correspondence statistic is then computed between the spatially permutated brain map and the second, untouched brain map. This process is repeated n times, in order to create a distribution of estimates of the correspondence statistic. 
 
 ## Selecting a correspondence statistic
-First, one needs to decide on a correspondence statistic to examine between the two brain maps. This choice partially depends upon the data under examination.
+First, one needs to decide on a correspondence statistic to examine between the two brain maps. This choice depends on the data and scientific question of interest.
 
 For instance, the normalized mutual information (NMI) coefficient can be selected in the case of two brains maps of categorical data (e.g. comparing cortical parcellations, like in Alexander-Bloch et al., 2018).
 
@@ -32,7 +32,7 @@ Here are the 3 most important scripts in the `spin-test-master` directory:
 
 You will be replacing the `pvalvsNull.m` and `run_spintest.m` scripts with the modified version to be found on the following wiki:
 
-## Preparing the surfaces of interest (Note: skip this step if you are looking at the cortex)
+## Preparing the surfaces of interest (ps: skip this step if you are looking at the cortex)
 
 **Input:** `surface_of_interest.obj` (ipsilateral surface of interest) \
 **Output:** `sphere.obj` (spherical object with same number of vertices as `surface_of_interest.obj`) \
@@ -95,9 +95,9 @@ Added a linear regression on the z-scored surface maps.
 
 * The residuals can then be mapped back to the cortical surface and visualized to assess which areas exhibit the observed relationship (i.e. lower residuals), and which areas do not (i.e. higher residuals).
 
-NOTE: If you are using non-cortical data, you can comment out or modify lines 10-16 (designed to exclude the medial wall if you are using cortical data), depending on whether or not you have vertices to exclude and what those vertices are.
+NOTE: If you are using non-cortical data, you can comment out or modify lines 10-16 (designed to exclude the cortical medial well), depending on whether or not you have vertices to exclude and what those vertices are.
 
-If you are working with cortical data, it is highly recommended to exclude the medial wall. To do so, you can download the medial wall mask from the CIC (/data/chamal/projects/paroli/ressources/CIVET_2.0_mask_left_short_inv.txt and same for right), and ideally, put the files in the "data" folder of your spin test directory
+If you are working with cortical data, it is highly recommended to exclude the medial wall. To do so, you can download the left and right medial wall masks from the CIC (`/data/chamal/projects/paroli/ressources/CIVET_2.0_mask_left_short_inv.txt` and `/data/chamal/projects/paroli/ressources/CIVET_2.0_mask_right_short_inv.txt`), and move these files into the "data" folder of your spin test directory
 
 ```
 %load the saved workspace from SpinPermu
